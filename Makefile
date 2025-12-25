@@ -1,7 +1,7 @@
 all: cmpe351
 
 cmpe351:
-	gcc cmpe351.c -o cmpe351
+	g++ cmpe351.cpp -o cmpe351
 
 clean:
 	rm cmpe351

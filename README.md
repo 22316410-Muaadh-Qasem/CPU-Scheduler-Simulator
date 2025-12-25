@@ -10,3 +10,8 @@ written to output file and screen.
 
 ### To Test the code
 `make test`
+
+### Current Status
+- Project initialized in C++
+- Basic program structure created
+- Input and output file handling prepared
