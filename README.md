@@ -15,3 +15,5 @@ written to output file and screen.
 - Project initialized in C++
 - Basic program structure created
 - Input and output file handling prepared
+- Read process data from input file
+- Store processes to linked list
