@@ -12,7 +12,7 @@ struct Process {
     Process* next;
 };
 
-
+int
 main(int argc, char *argv[])
 {
 
