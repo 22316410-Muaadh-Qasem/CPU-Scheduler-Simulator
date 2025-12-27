@@ -8,10 +8,11 @@ struct Process {
     int priority;
     int arrivalTime;
     int queueID;
+    int waitingTime;
     Process* next;
 };
 
-int
+
 main(int argc, char *argv[])
 {
 
@@ -68,23 +69,60 @@ if (argc != 3) {
         processCount++;
     }
 
-    cout << "the number of  processes : " << processCount << endl;
-
-    /*  Print linked list  */
-
-    Process* current = head;
-    while (current != nullptr) {
-        cout << "stored : "
-             << current->burstTime << " "
-             << current->priority << " "
-             << current->arrivalTime << " "
-             << current->queueID << endl;
-
-        current = current->next;
-    }
-
-
      inputFile.close();
+Process* p = head;
+
+    while (p != nullptr) {
+
+        int currentQueue = p->queueID;
+        int algorithm = 1;   // FCFS
+        int currentTime = 0;
+        int sumWT = 0;
+        int count = 0;
+
+        Process* q = head;
+        while (q != nullptr) {
+            if (q->queueID == currentQueue) {
+
+                if (currentTime < q->arrivalTime)
+                    currentTime = q->arrivalTime;
+
+                q->waitingTime = currentTime - q->arrivalTime;
+                currentTime += q->burstTime;
+            }
+            q = q->next;
+        }
+
+
+        outputFile << currentQueue << ":" << algorithm;
+
+        q = head;
+        while (q != nullptr) {
+            if (q->queueID == currentQueue) {
+                outputFile << ":" << q->waitingTime;
+                sumWT += q->waitingTime;
+                count++;
+            }
+            q = q->next;
+        }
+
+        double awt = 0;
+        if (count > 0) {
+            awt = sumWT / (count * 1.0);
+        }
+
+        int awt100 = awt * 100 + 0.5;
+        int whole = awt100 / 100;
+        int frac  = awt100 % 100;
+
+        outputFile << ":" << whole << ".";
+        if (frac < 10)
+            outputFile << "0";
+        outputFile << frac << endl;
+
+        while (p != nullptr && p->queueID == currentQueue)
+            p = p->next;
+    }
      outputFile.close();
   return 0;
 }
