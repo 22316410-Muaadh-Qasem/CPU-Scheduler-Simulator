@@ -18,3 +18,4 @@ written to output file and screen.
 - Read process data from input file
 - Store processes to linked list
 - calucate the FCFS and print the output
+- Calucate the SJF and print the output

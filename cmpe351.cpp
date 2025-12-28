@@ -9,6 +9,7 @@ struct Process {
     int arrivalTime;
     int queueID;
     int waitingTime;
+    bool finished;
     Process* next;
 };
 
@@ -114,15 +115,75 @@ Process* p = head;
         int awt100 = awt * 100 + 0.5;
         int whole = awt100 / 100;
         int frac  = awt100 % 100;
-
         outputFile << ":" << whole << ".";
         if (frac < 10)
             outputFile << "0";
         outputFile << frac << endl;
 
+        algorithm = 2;
+        currentTime = 0;
+        sumWT = 0;
+        count = 0;
+
+        q = head;
+        while (q != nullptr) {
+            if (q->queueID == currentQueue)
+                q->finished = false;
+            q = q->next;
+        }
+
+        while (true) {
+
+            Process* chosen = nullptr;
+            q = head;
+
+            while (q != nullptr) {
+                if (q->queueID == currentQueue &&
+                    !q->finished &&
+                    q->arrivalTime <= currentTime) {
+
+                    if (chosen == nullptr ||
+                        q->burstTime < chosen->burstTime) {
+                        chosen = q;
+                    }
+                }
+                q = q->next;
+            }
+
+            if (chosen == nullptr)
+                break;
+
+            chosen->waitingTime = currentTime - chosen->arrivalTime;
+            currentTime += chosen->burstTime;
+            chosen->finished = true;
+        }
+
+     
+        outputFile << currentQueue << ":" << algorithm;
+
+        q = head;
+        while (q != nullptr) {
+            if (q->queueID == currentQueue) {
+                outputFile << ":" << q->waitingTime;
+                sumWT += q->waitingTime;
+                count++;
+            }
+            q = q->next;
+        }
+
+        awt = 0;
+        if (count > 0)
+            awt = sumWT / (count * 1.0);
+
+        awt100 = awt * 100 + 0.5;
+        outputFile << ":" << (awt100 / 100) << ".";
+        if (awt100 % 100 < 10) outputFile << "0";
+        outputFile << (awt100 % 100) << endl;
+
         while (p != nullptr && p->queueID == currentQueue)
             p = p->next;
     }
+
      outputFile.close();
   return 0;
 }
