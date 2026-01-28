@@ -1,22 +1,51 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/OTILWrM2)
+
 # CPU Scheduler Simulator
 In this project, it is expected to develop a CPU scheduler application that simulates many
 different scheduling algorithms
 Inputs must be taken from text file with command arguments. And results also should be
 written to output file and screen.
 
-### To compile project
-`make all`
 
-### To Test the code
-`make test`
+## 📄 Project Instructions:  
+(Project_Specification.pdf)
 
-### Current Status
-- Project initialized in C++
-- Basic program structure created
-- Input and output file handling prepared
-- Read process data from input file
-- Store processes to linked list
-- calucate the FCFS and print the output
-- calucate the SJF and print the output
-- calucate the priority and print the output 
+This repository is a personal archived copy of a university project
+originally created using GitHub Classroom.
+
+---
+
+## Supported Scheduling Algorithms
+- First Come First Serve (FCFS)
+- Shortest Job First (Non-Preemptive)
+- Priority Scheduling (Non-Preemptive)
+
+---
+
+## Input Format
+The program reads process information from a text file.
+Each line represents a process with the following format:
+
+BurstTime:Priority:ArrivalTime:QueueID
+
+Example:
+10:1:0:0  
+5:0:1:0  
+3:2:2:0  
+
+---
+
+## Output Format
+For each QueueID and scheduling algorithm, the program outputs:
+- Waiting Time for each process
+- Average Waiting Time (AWT)
+
+Output fields are delimited by `:` and written to:
+- Output file
+- Standard output (screen)
+
+---
+
+## ▶️ How to Compile
+```bash
+g++ *.cpp -o cpu_scheduler
+
